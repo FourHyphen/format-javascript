@@ -1,0 +1,13 @@
+root = true
+
+[*]
+end_of_line = lf
+
+[*.{bat,cmd,ps1,psm1,psd1,vbs,wsf,reg,inf}]
+end_of_line = crlf
+
+[*.{sln,slnx,slnf,csproj,vbproj,fsproj,vcproj,vcxproj,vcxproj.filters,vcxitems,vcxitems.filters,shproj,projitems,sqlproj,wixproj,vdproj,pubxml,props,targets}]
+end_of_line = crlf
+
+[*.{xaml,resx,rc,rc2}]
+end_of_line = crlf

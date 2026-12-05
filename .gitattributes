@@ -1,0 +1,150 @@
+* text=auto eol=lf
+
+# Windows scripts and system configuration
+*.bat text=auto eol=crlf
+*.cmd text=auto eol=crlf
+*.ps1 text=auto eol=crlf
+*.psm1 text=auto eol=crlf
+*.psd1 text=auto eol=crlf
+*.vbs text=auto eol=crlf
+*.wsf text=auto eol=crlf
+*.reg text=auto eol=crlf
+*.inf text=auto eol=crlf
+
+# Visual Studio solutions, projects and MSBuild configuration
+*.sln text=auto eol=crlf
+*.slnx text=auto eol=crlf
+*.slnf text=auto eol=crlf
+*.csproj text=auto eol=crlf
+*.vbproj text=auto eol=crlf
+*.fsproj text=auto eol=crlf
+*.vcproj text=auto eol=crlf
+*.vcxproj text=auto eol=crlf
+*.vcxproj.filters text=auto eol=crlf
+*.vcxitems text=auto eol=crlf
+*.vcxitems.filters text=auto eol=crlf
+*.shproj text=auto eol=crlf
+*.projitems text=auto eol=crlf
+*.sqlproj text=auto eol=crlf
+*.wixproj text=auto eol=crlf
+*.vdproj text=auto eol=crlf
+*.pubxml text=auto eol=crlf
+*.props text=auto eol=crlf
+*.targets text=auto eol=crlf
+
+# Windows UI and resource files
+*.xaml text=auto eol=crlf
+*.resx text=auto eol=crlf
+*.rc text=auto eol=crlf
+*.rc2 text=auto eol=crlf
+
+# Windows executables, libraries, and build outputs
+*.acm binary
+*.ax binary
+*.cab binary
+*.com binary
+*.cpl binary
+*.dll binary
+*.drv binary
+*.exe binary
+*.exp binary
+*.ilk binary
+*.lib binary
+*.msi binary
+*.msp binary
+*.mst binary
+*.ocx binary
+*.obj binary
+*.pch binary
+*.pdb binary
+*.res binary
+*.resources binary
+*.scr binary
+*.sys binary
+*.suo binary
+
+# Linux executables, libraries, and build outputs
+*.a binary
+*.AppImage binary
+*.bin binary
+*.deb binary
+*.dylib binary
+*.elf binary
+*.ko binary
+*.o binary
+*.out binary
+*.rpm binary
+*.so binary
+*.so.* binary
+
+# Cross-platform executables, packages, and archives
+*.7z binary
+*.apk binary
+*.appx binary
+*.asar binary
+*.bz2 binary
+*.dmg binary
+*.gz binary
+*.iso binary
+*.jar binary
+*.lz4 binary
+*.msix binary
+*.rar binary
+*.tar binary
+*.vhd binary
+*.vhdx binary
+*.war binary
+*.wasm binary
+*.xz binary
+*.zip binary
+*.zst binary
+
+# Binary resources, fonts, media, and documents
+*.avi binary
+*.avif binary
+*.bmp binary
+*.cur binary
+*.dds binary
+*.doc binary
+*.docx binary
+*.flac binary
+*.flv binary
+*.gif binary
+*.heic binary
+*.heif binary
+*.ico binary
+*.icns binary
+*.jpeg binary
+*.jpg binary
+*.m4a binary
+*.m4v binary
+*.mkv binary
+*.mov binary
+*.mpeg binary
+*.mp3 binary
+*.mp4 binary
+*.mpg binary
+*.node binary
+*.ogg binary
+*.otf binary
+*.pdf binary
+*.ppt binary
+*.pptx binary
+*.psd binary
+*.png binary
+*.raw binary
+*.sqlite binary
+*.sqlite3 binary
+*.tga binary
+*.tif binary
+*.tiff binary
+*.ttf binary
+*.wav binary
+*.webm binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.wmv binary
+*.xcf binary
+*.xls binary
+*.xlsx binary

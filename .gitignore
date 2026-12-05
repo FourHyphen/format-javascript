@@ -34,4 +34,5 @@ Desktop.ini
 
 # Editor settings
 .idea/
-.vscode/
+.vscode/*
+!/.vscode/settings.json
