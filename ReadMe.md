@@ -35,7 +35,7 @@ VSCode 拡張機能の Oxc(説明が Oxlint and Oxfmt editor integration のも�
 個人の Git 設定(autocrlf)に依存せず、リポジトリ内の設定ファイルだけで Git リポジトリにテキストとして記録される全ファイルの改行を LF に揃える。
 
 手元の作業ファイルはチェックアウト時に Windows 系ファイルのみ CRLF に変わる。(commit 時は LF の状態で登録される。この際も手元の作業ファイルは CRLF のまま。)
-`autocrlf` が `true` のため改行コードの違いが差分として認識されない。
+Git の `autocrlf` が `true` の場合、改行コードの違いが差分として認識されない。
 
 WSL でも同じ設定で動くので特別な対応は不要。
 
