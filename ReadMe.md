@@ -6,6 +6,8 @@
 
 VSCode 拡張機能の Oxc(説明が Oxlint and Oxfmt editor integration のもの)をインストール
 
+`.vscode/extentions.json` に拡張機能インストールを推奨するよう設定した
+
 ### 適用タイミング
 
 - ファイル保存時にリアルタイムで適用され保存される
