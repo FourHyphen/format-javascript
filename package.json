@@ -1,17 +1,17 @@
 {
-    "name": "electron-minimal",
-    "version": "1.0.0",
-    "main": "main.js",
-    "scripts": {
-        "start": "electron .",
-        "format": "oxfmt",
-        "format:check": "oxfmt --check",
-        "lint": "oxlint",
-        "lint:fix": "oxlint --fix"
-    },
-    "devDependencies": {
-        "electron": "^33.0.0",
-        "oxfmt": "^0.81.0",
-        "oxlint": "^1.96.0"
-    }
+  "name": "electron-minimal",
+  "version": "1.0.0",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0"
+  }
 }
