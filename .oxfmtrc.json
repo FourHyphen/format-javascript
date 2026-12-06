@@ -23,7 +23,8 @@
     "*.vcxproj.filters",
     "*.props",
     "*.targets",
-    "*.vb"
+    "*.vb",
+    "*.md"
   ],
   "insertFinalNewline": true,
   "jsdoc": false,
