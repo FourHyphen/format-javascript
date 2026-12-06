@@ -1,5 +1,5 @@
-# プロジェクト設定
-## フォーマッタ: oxfmt
+# 1. プロジェクト設定
+## 1.1. フォーマッタ: oxfmt
 ### インストール
 VSCode 拡張機能の Oxc(説明が Oxlint and Oxfmt editor integration のもの)をインストール
 
@@ -29,7 +29,7 @@ VSCode 拡張機能の Oxc(説明が Oxlint and Oxfmt editor integration のも�
   - VB
   - Markdown
 
-## リンタ
+## 1.2. リンタ
 ### インストール
 Node.js 22.22.1 以上で `npm install` を実行し、VS Code の推奨拡張 `Oxc` を有効にする。
 
@@ -63,7 +63,7 @@ Node.js 22.22.1 以上で `npm install` を実行し、VS Code の推奨拡張 `
 ### 実行コマンド
 - 全ファイルに適用する: `npm run lint`
 
-## 改行コード
+## 1.3. 改行コード
 ### 挙動
 個人の Git 設定(autocrlf)に依存せず、リポジトリ内の設定ファイルだけで Git リポジトリにテキストとして記録される全ファイルの改行を LF に揃える。
 
@@ -101,3 +101,68 @@ WSL でも同じ設定で動くので特別な対応は不要。
 ### 既存プロジェクトへの中途導入時
 - 導入時に一括 commit が必要
   - `git add --renormalize .` を一度だけ実行して commit すること
+
+# 2. 新規プロジェクトへの導入手順
+## 2.1. フォルダ作成
+- `.vscode` / `.husky`
+
+## 2.2. コピー配置
+### .vscode
+`settings.json` および `extensions.json` をコピーして配置
+
+これにより `Oxc` および `Editorconfig` 拡張機能のインストール推奨表示が有効になる。表示された場合はインストールすること
+
+### .husky
+`pre-commit` をコピーして配置
+
+### 直下
+`.editorconfig` / `.gitattributes` / `.oxfmtrc.json` をコピーして配置
+
+## 2.3. 編集
+### .gitignore 
+`.vscode` フォルダに対して以下 3 行を適用し、VSCode に適用する設定を Git 管理に追加可能にする
+
+```gitignore
+.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
+```
+
+### package.json
+以下を追記する。ブロックごと上書きすると `npm start` 等の既存コマンドが消えてしまうため。
+
+```json
+  "scripts": {
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": "oxlint"
+  }
+```
+
+## 2.4. コマンド実行
+- `npm install` を実行する
+  - `prepare` により Git フックが有効になる。
+
+# 3. 既存プロジェクトへの導入手順
+## 設定
+`2. 新規プロジェクトへの導入手順` の通りに設定する
+
+## 追加で実行するコマンド
+改行コードの設定を途中から変更するため、改行コードで大量の差分が出る状態になる。これを解消するため以下を行い、改行のみ変更する。
+
+- 他に変更ない状態にする
+  - `git status` にて何も変更なく、何もステージングされていないことを確認する
+- `git add --renormalize .` を一度だけ実行する
+- ステージングされた差分を確認し、改行周りの差分のみであることを確認する
+- `git commit` する
