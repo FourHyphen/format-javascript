@@ -7,11 +7,17 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "lint": "oxlint",
-    "lint:fix": "oxlint --fix"
+    "lint:fix": "oxlint --fix",
+    "prepare": "husky"
   },
   "devDependencies": {
     "electron": "^33.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.3",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}": "oxlint"
   }
 }

@@ -29,6 +29,40 @@ VSCode 拡張機能の Oxc(説明が Oxlint and Oxfmt editor integration のも�
   - VB
   - Markdown
 
+## リンタ
+### インストール
+Node.js 22.22.1 以上で `npm install` を実行し、VS Code の推奨拡張 `Oxc` を有効にする。
+
+### 挙動
+1. VS Code 上で使う。
+2. 入力中には診断しない。
+3. ファイルを保存したときに警告・エラーをエディタに表示し、自動修正はしない。
+4. `git commit` 時はステージしたファイルだけを検証する。そこにエラーがあればコミットを中止し、警告だけなら表示して通す。
+
+既存の js プロジェクトを流用すると上記 4 で自身の変更外コードでエラーとなる可能性がある。リンタの静的解析でエラーとなる問題は本番リリースに含めてはいけない内容のためこの挙動とする。
+
+### 挙動を実現する設定
+- `./package.json`
+  - `oxlint` と `husky` と `lint-staged` をインストールする
+    - `husky` は `./.git/hooks/pre-commit` を直接作成すれば不要だが、Git 管理に pre-commit 設定を含めるために使用する
+  - ```jsonc
+    "devDependencies": {
+      "husky": "^9.1.7",
+      "lint-staged": "^17.6.3",
+      "oxlint": "^1.96.0"
+    },
+    ```
+- `./.vscode/settings.json`
+  - `oxc.lint.run` は `onSave`
+  - `source.fixAll.oxc` は `never`
+  - Oxfmt による保存時の整形を有効にするよう注意
+- `./.husky/pre-commit`
+  - `lint-staged --verbose` を実行する
+  - `./package.json` 記載の拡張子に一致したファイルについて、変更行だけではなくステージした内容全体を Oxlint で検証する
+
+### 実行コマンド
+- 全ファイルに適用する: `npm run lint`
+
 ## 改行コード
 ### 挙動
 個人の Git 設定(autocrlf)に依存せず、リポジトリ内の設定ファイルだけで Git リポジトリにテキストとして記録される全ファイルの改行を LF に揃える。
