@@ -30,7 +30,6 @@
   "jsdoc": false,
   "jsxSingleQuote": false,
   "objectWrap": "preserve",
-  "overrides": [],
   "printWidth": 100,
   "proseWrap": "preserve",
   "quoteProps": "as-needed",
@@ -45,5 +44,11 @@
   "singleQuote": true,
   "trailingComma": "all",
   "useTabs": false,
-  "vueIndentScriptAndStyle": false
+  "vueIndentScriptAndStyle": false,
+  "overrides": [
+    {
+      "files": ["*.json"],
+      "options": { "printWidth": 40 } // 要素毎に改行するために幅を狭める
+    }
+  ]
 }
